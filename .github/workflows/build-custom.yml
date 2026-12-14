@@ -1,0 +1,43 @@
+name: Build Custom HyperVibe (.app)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-app:
+    name: Build HyperVibe 0.2.0-beta.11 Custom (arm64)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run SiriRemoteCore tests
+        run: swift test --package-path SiriRemoteCore
+
+      - name: Run ring & HID regression tests
+        run: |
+          bash ./app/tests/ring/run.sh
+          bash ./app/tests/hid/run.sh
+
+      - name: Build HyperVibe binary
+        working-directory: app
+        run: ./build.sh
+
+      - name: Package HyperVibe.app (ad-hoc signed)
+        working-directory: app
+        env:
+          HYPERVIBE_VERSION: "0.2.0"
+          HYPERVIBE_BUILD_NUMBER: "2002011"
+          HYPERVIBE_RELEASE_VERSION: "0.2.0-beta.11-custom"
+          HYPERVIBE_SIGN_MODE: "adhoc"
+        run: |
+          ./create_app_bundle.sh
+          ditto -c -k --sequesterRsrc --keepParent HyperVibe.app HyperVibe-0.2.0-beta.11-custom-arm64.zip
+
+      - name: Upload HyperVibe.app ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyperVibe-0.2.0-beta.11-custom-arm64
+          path: app/HyperVibe-0.2.0-beta.11-custom-arm64.zip
+          retention-days: 30
