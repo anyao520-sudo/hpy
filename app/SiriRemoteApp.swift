@@ -1361,7 +1361,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         controller = engineController
         remoteInputHandler?.controller = engineController
         remoteInputHandler?.onUnboundMediaKey = { key in
-            executor.execute(.media(key: key), payload: nil)
+            actionExecutor.execute(.media(key: key), payload: nil)
         }
         engineController.onActionHandled = { [weak persistentStatus] handled in
             persistentStatus?.showAction(handled)
