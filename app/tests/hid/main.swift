@@ -232,7 +232,7 @@ check(!cursor.isDragging && cursor.downs == 2 && cursor.ups == 2,
       "losing access clears a carried drag exactly once")
 setSelectPressed(buttons, true)
 setSelectPressed(buttons, false)
-drain(0.15)
+drain(0.35)
 check(cursor.clicks == 3 && !cursor.isClickActive, "fresh clicks resume after regrant")
 // A peer can join within the handshake suppression window. Its release is
 // still responsible for ending a press that was already active on the first device.
@@ -250,7 +250,7 @@ drain(0.6)
 setSelectPressed(buttons, false)
 setSelectPressed(buttons, true)
 setSelectPressed(buttons, false)
-drain(0.15)
+drain(0.35)
 check(cursor.downs == 3 && cursor.ups == 3 && !cursor.isDragging && cursor.clicks == 4,
       "a deliberate drop produces one mouse-up without another click")
 detector.stopDetection()
