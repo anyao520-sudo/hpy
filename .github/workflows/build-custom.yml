@@ -36,7 +36,7 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent HyperVibe.app HyperVibe-0.2.0-beta.13-custom-arm64.zip
 
       - name: Upload HyperVibe.app ZIP
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: HyperVibe-0.2.0-beta.13-custom-arm64
           path: app/HyperVibe-0.2.0-beta.13-custom-arm64.zip
